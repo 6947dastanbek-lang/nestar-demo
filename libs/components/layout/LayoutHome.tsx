@@ -1,26 +1,70 @@
 import { Stack } from "@mui/material";
 import Head from "next/head";
+import Top from "../Top";
+import Footer from "../Footer";
+import HeaderFilter from "../homepage/HeaderFilter";
+import useDeviceDetect from "../../hooks/useDeviceDetect";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
-// HOC (Higher Order Component): sahifani oladi, atrofiga Header va Footer qo'shib qaytaradi.
+// HOC (Higher Order Component): sahifani oladi, atrofiga Top va Footer qo'shib qaytaradi.
 // Bu layout faqat bosh sahifa uchun.
+// vaqtinchalik rangli "Header" va "Footer" o'rniga haqiqiy komponentlar qo'yildi
 const withLayoutMain = (Component: any) => {
   return (props: any) => {
-    return (
-      <>
-        <Head>
-          <title>Nestar</title>
-        </Head>
-        <Stack id="pc-wrap">
-          <Stack sx={{ background: "#81c784" }}>Header Home</Stack>
+    const device = useDeviceDetect();
 
-          <Stack id={"main"}>
-            <Component {...props} />
+    // id boshqa ("mobile-wrap"), shuning uchun scss/mobile uslublari ishlaydi, scss/pc niki ishlamaydi
+    if (device === "mobile") {
+      return (
+        <>
+          <Head>
+            <title>Nestar</title>
+          </Head>
+          <Stack id="mobile-wrap">
+            <Stack id={"top"}>
+              <Top />
+            </Stack>
+
+            <Stack id={"main"}>
+              <Component {...props} />
+            </Stack>
+
+            <Stack id={"footer"}>
+              <Footer />
+            </Stack>
           </Stack>
+        </>
+      );
+    } else {
+      return (
+        <>
+          <Head>
+            <title>Nestar</title>
+          </Head>
+          <Stack id="pc-wrap">
+            <Stack id={"top"}>
+              <Top />
+            </Stack>
 
-          <Stack sx={{ background: "#a1887f" }}>Footer</Stack>
-        </Stack>
-      </>
-    );
+            <Stack className={"header-main"}>
+              <Stack className={"container"}>
+                <HeaderFilter />
+              </Stack>
+            </Stack>
+
+            <Stack id={"main"}>
+              <Component {...props} />
+            </Stack>
+
+            <Stack id={"footer"}>
+              <Footer />
+            </Stack>
+          </Stack>
+        </>
+      );
+    }
   };
 };
 

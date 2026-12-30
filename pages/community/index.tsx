@@ -1,19 +1,22 @@
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import { Stack } from "@mui/material";
 import { NextPage } from "next";
-import { useState } from "react";
 
 // Manzil: /community
-// Pages router'da useState va onClick to'g'ridan-to'g'ri ishlaydi. App router'da esa fayl boshiga "use client" kerak.
+// 131-darsdagi "PressMe" sinov tugmasi olib tashlandi
 const Community: NextPage = () => {
-  const [title, setTitle] = useState<string>("hello");
-  return (
-    <div>
-      COMMUNITY{" "}
-      <button onClick={() => alert("Hello MIT")} style={{ margin: "15px" }}>
-        PressMe
-      </button>
-    </div>
-  );
+  const device = useDeviceDetect();
+
+  if (device === "mobile") {
+    return <Stack>COMMUNITY MOBILE</Stack>;
+  } else {
+    return (
+      <div style={{ margin: "20px 0" }}>
+        <Stack className="container">COMMUNITY</Stack>
+      </div>
+    );
+  }
 };
 
 export default withLayoutBasic(Community);

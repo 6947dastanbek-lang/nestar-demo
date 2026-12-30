@@ -9,13 +9,13 @@ export default function Document() {
         <meta charSet="UTF-8" />
         <meta name="title" content="Nestar Demo" />
         <meta name="robots" content="index,follow" />
-        {/* XATO (ustoz kodi): fayl .svg, type esa png deyilgan. To'g'risi: type="image/svg+xml" */}
-        <link rel="icon" type="image/png" href="/img/logo/favicon.svg" />
+        {/* TUZATILDI: ustoz kodida type="image/png" edi (xato), fayl esa .svg */}
+        <link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg" />
 
         {/* SEO */}
-        {/* XATO (ustoz kodi): standart nomi "keyword" emas, "keywords" */}
+        {/* TUZATILDI: ustoz kodida name="keyword" edi (xato), standart nomi "keywords" */}
         <meta
-          name="keyword"
+          name="keywords"
           content={"nestar, nestar.uz, devex mern, mern nestjs fullstack"}
         />
         <meta
